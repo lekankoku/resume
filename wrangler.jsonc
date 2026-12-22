@@ -7,7 +7,7 @@
     "run_worker_first": ["/go/*", "/stats"]
   },
   "triggers": {
-    "crons": ["*/5 * * * *"]
+    "crons": ["0 * * * *"]
   },
   "vars": {
     "ACCESS_TEAM_URL": "https://dot24labs.cloudflareaccess.com",
