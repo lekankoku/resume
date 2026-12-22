@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# lekankoku.com
 
-# Run and deploy your AI Studio app
+My resume site, built with React and Vite and served by a Cloudflare Worker.
 
-This contains everything you need to run your app locally.
+## How it works
 
-View your app in AI Studio: https://ai.studio/apps/drive/1tSxaXxTtGewMl0r_H9hyM8uR70r9s_72
+- `App.tsx` and `constants.tsx` hold the page and its content.
+- `worker/` handles `/go/*` links, which record a click and redirect, and `/stats`, a private page behind Cloudflare Access.
+- An hourly cron job sends new clicks to Telegram.
+- `migrations/` holds the schema for the D1 database that stores clicks.
+- `infra/` holds the Terraform for the database and the access rules.
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+```sh
+npm install
+npm run dev
+```
 
+This serves the page at http://localhost:3000. The Worker routes are not available in this mode.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Test and build
+
+```sh
+npm test
+npm run build
+```
+
+Telegram notifications need the `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` secrets. Without them, no messages are sent.
