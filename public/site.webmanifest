@@ -1,11 +1,11 @@
 {
-  "name": "Lekan Koku - Senior Software Engineer",
+  "name": "Lekan Koku - Software Engineer",
   "short_name": "Lekan Koku",
-  "description": "Portfolio of Lekan Koku - Senior Fullstack Engineer specialized in distributed systems",
+  "description": "Portfolio of Lekan Koku - Software Engineer building products end to end with AI",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#0b45e6",
   "orientation": "portrait-primary",
   "icons": [
     {
