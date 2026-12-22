@@ -35,7 +35,7 @@ export default {
       headers: {
         Location: buildTargetUrl(linkSlug, requestUrl, campaign),
         'Cache-Control': 'no-store',
-        'Referrer-Policy': 'no-referrer',
+        'Referrer-Policy': linkSlug === 'home' ? 'strict-origin-when-cross-origin' : 'no-referrer',
       },
     });
   },

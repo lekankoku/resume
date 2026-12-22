@@ -53,6 +53,17 @@ describe('link redirects', () => {
     assert.equal(response.headers.get('Location'), `${ORIGIN}/?utm_source=cv&utm_campaign=emirates`);
   });
 
+  it('keeps the referring site for visit statistics only when home is opened', async () => {
+    // Given a link to the site and a link to another site
+    // When they are opened
+    const homeVisit = await visit('/go/home');
+    const externalVisit = await visit('/go/linkedin');
+
+    // Then only the site can see where the visitor came from
+    assert.equal(homeVisit.response.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin');
+    assert.equal(externalVisit.response.headers.get('Referrer-Policy'), 'no-referrer');
+  });
+
   it('returns 404 without logging for unknown links', async () => {
     for (const path of ['/go/unknown', '/go/constructor', '/go/https://evil.example', '/other']) {
       // Given a path outside the link list
