@@ -31,6 +31,7 @@ const App: React.FC = () => {
             <span>{RESUME_DATA.name}</span>
             <div>
               <a href="#ai">AI</a>
+              <a href="#work">Work</a>
               <a href="#experience">Experience</a>
               <a href="#skills">Skills</a>
               <a href={contact.github} target="_blank" rel="noopener">GitHub</a>
@@ -61,6 +62,18 @@ const App: React.FC = () => {
           ))}
         </Section>
 
+        <Section id="work" title="Selected work">
+          {RESUME_DATA.workSamples.map((workSample) => (
+            <div key={workSample.title} className="entry">
+              <div>
+                <h3>{workSample.title}</h3>
+                <p className="muted">{workSample.context}</p>
+              </div>
+              <p className="work-description">{workSample.description}</p>
+            </div>
+          ))}
+        </Section>
+
         <Section id="experience" title="Experience">
           {RESUME_DATA.experience.map((job) => (
             <ExperienceItem key={job.company} data={job} />
@@ -76,34 +89,37 @@ const App: React.FC = () => {
           ))}
         </Section>
 
-        <section className="band" id="background">
-          <div className="content background">
+        <Section id="background" title="Background">
+          <div className="entry">
+            <h3>Education</h3>
             <div>
-              <h2>Education</h2>
-              <p>{education.degree}</p>
-              <p className="muted">
-                {education.institution}, {education.startMonth.slice(0, 4)} to {education.endMonth.slice(0, 4)}
-              </p>
-            </div>
-            <div>
-              <h2>Languages</h2>
-              {RESUME_DATA.languages.map((language) => (
-                <p key={language}>{language}</p>
-              ))}
-            </div>
-            <div>
-              <h2>References</h2>
-              <ul>
-                {RESUME_DATA.references.map((reference) => (
-                  <li key={reference.name}>
-                    <a href={reference.url} target="_blank" rel="noopener">{reference.name}</a>
-                    <p className="muted">{reference.title}, {reference.company}</p>
-                  </li>
-                ))}
-              </ul>
+              <p className="fact-name">{education.degree}</p>
+              <p className="muted">{education.institution}</p>
             </div>
           </div>
-        </section>
+          <div className="entry">
+            <h3>Languages</h3>
+            <ul className="facts">
+              {RESUME_DATA.languages.map((language) => (
+                <li key={language.name}>
+                  <p className="fact-name">{language.name}</p>
+                  <p className="muted">{language.level}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="entry">
+            <h3>People you can ask about me</h3>
+            <ul className="facts">
+              {RESUME_DATA.references.map((reference) => (
+                <li key={reference.name}>
+                  <a className="fact-name" href={reference.url} target="_blank" rel="noopener">{reference.name}</a>
+                  <p className="muted">{reference.title}, {reference.company}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
       </main>
 
       <footer className="band" id="contact">

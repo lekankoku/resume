@@ -60,14 +60,13 @@ nav a { padding: 8px 0; text-decoration-color: transparent; }
 .entry:last-child { border-bottom: 1px solid var(--rule); }
 .entry h3 + .muted { margin-top: 8px; }
 .entry div > h3 + p:not(.muted) { margin-top: 4px; }
-.practice-description, .job-description { max-width: 68ch; }
+.practice-description, .work-description, .job-description { max-width: 68ch; }
 .job-description { margin-top: 16px; }
 
-#experience { padding-top: 0; }
-.background { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.background h2 { margin-bottom: 12px; font-size: var(--text-title); line-height: 28px; letter-spacing: 0; }
-.background ul { padding: 0; list-style: none; }
-.background li + li { margin-top: 16px; }
+#work, #experience { padding-top: 0; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; padding: 0; list-style: none; }
+.fact-name { font-size: var(--text-title); font-weight: 500; line-height: 28px; }
+.fact-name + .muted { margin-top: 8px; }
 
 footer { background: var(--ink); color: #fff; }
 footer h2 { margin-bottom: 16px; }
@@ -85,11 +84,13 @@ footer h2 { margin-bottom: 16px; }
 
 @media (max-width: 760px) {
   nav div a:not(:last-child) { display: none; }
-  .intro, .entry, .background { grid-template-columns: minmax(0, 1fr); }
+  .intro, .entry, .facts { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-bottom: 48px; }
   .intro { gap: 32px; margin-top: 32px; }
   .intro img { order: -1; width: 128px; height: 160px; }
   .entry { gap: 12px; }
+  .fact-name { font-size: var(--text-body); }
+  .fact-name + .muted { margin-top: 0; }
   .consent .content { flex-direction: column; align-items: stretch; }
   .consent button { flex: 1; }
 }

@@ -3,12 +3,29 @@ import { ResumeData } from './types';
 export const RESUME_DATA: ResumeData = {
   name: "Lekan Koku",
   headline: "Lekan Koku takes problems from first question to production, with AI where it helps",
-  summary: "Software engineer in Berlin working across product, backend and frontend. Most recently financial-crime tooling at N26, and before that billing and growth at Doodle. Open to new roles.",
+  summary: "Software engineer in Berlin working across product, backend and frontend. Most recently financial-crime tooling at N26, and before that billing and growth at Doodle. German citizen, open to new roles.",
   avatarUrl: "/profile.jpg",
   aiPractices: [
     {
       title: "How I build",
       description: "I use Claude Code for spec-driven development, most recently at N26: the spec comes first, then the code. I also use Cursor in my engineering work."
+    }
+  ],
+  workSamples: [
+    {
+      title: "Doubling monthly conversions",
+      context: "Doodle",
+      description: "I delivered about 30 growth experiments across Doodle's React applications and backend services. One of them took monthly conversions from 40k+ to 80k+."
+    },
+    {
+      title: "Redesigning live billing services",
+      context: "Doodle",
+      description: "Billing had to stay available and keep financial data consistent while it was being redesigned. I led the work from architecture and database migrations to production releases, moving changes out in small steps with partial rollouts. I was also the company-level escalation point for billing incidents."
+    },
+    {
+      title: "Amending closed fraud cases",
+      context: "N26",
+      description: "For Bank of France reporting, fraud investigators needed to amend cases that were already closed. I designed and shipped an event-driven workflow across several services that lets them requalify a fraud alert after its case is closed."
     }
   ],
   experience: [
@@ -65,9 +82,7 @@ export const RESUME_DATA: ResumeData = {
   ],
   education: {
     institution: "Brandenburg University of Technology Cottbus-Senftenberg",
-    degree: "BSc Computer Science",
-    startMonth: "2019-01",
-    endMonth: "2023-03"
+    degree: "BSc Computer Science"
   },
   skills: [
     {
@@ -107,7 +122,10 @@ export const RESUME_DATA: ResumeData = {
       url: "/go/ref-damiano?s=site"
     }
   ],
-  languages: ["English, native", "German, C1"],
+  languages: [
+    { name: "English", level: "Native" },
+    { name: "German", level: "C1" }
+  ],
   contact: {
     email: "hello@lekankoku.com",
     linkedin: "/go/linkedin?s=site",

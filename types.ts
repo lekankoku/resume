@@ -14,6 +14,12 @@ export interface AiPractice {
   description: string;
 }
 
+export interface WorkSample {
+  title: string;
+  context: string;
+  description: string;
+}
+
 export interface SkillCategory {
   title: string;
   skills: string[];
@@ -22,8 +28,11 @@ export interface SkillCategory {
 export interface Education {
   institution: string;
   degree: string;
-  startMonth: string;
-  endMonth: string;
+}
+
+export interface Language {
+  name: string;
+  level: string;
 }
 
 export interface Reference {
@@ -40,10 +49,11 @@ export interface ResumeData {
   avatarUrl: string;
   experience: Experience[];
   aiPractices: AiPractice[];
+  workSamples: WorkSample[];
   education: Education;
   skills: SkillCategory[];
   references: Reference[];
-  languages: string[];
+  languages: Language[];
   contact: {
     email: string;
     linkedin: string;
