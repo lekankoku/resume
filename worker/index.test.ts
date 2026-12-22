@@ -6,7 +6,7 @@ import worker from './index.ts';
 const ORIGIN = 'https://lekankoku.com';
 const BROWSER_USER_AGENT = 'Mozilla/5.0 (Macintosh) Safari/605.1.15';
 
-async function visit(path: string, init: RequestInit = {}, databaseError?: Error) {
+async function visit(path: string, init: RequestInit = {}, databaseError?: Error, cf?: object) {
   const loggedClicks: unknown[][] = [];
   const pendingTasks: Promise<unknown>[] = [];
   const env = {
@@ -25,6 +25,7 @@ async function visit(path: string, init: RequestInit = {}, databaseError?: Error
     ...init,
     headers: { 'User-Agent': BROWSER_USER_AGENT, ...init.headers },
   });
+  Object.assign(request, { cf });
   const response = await worker.fetch(request, env, {
     waitUntil: (task) => pendingTasks.push(task),
   });
@@ -41,7 +42,7 @@ describe('link redirects', () => {
     // Then the visitor reaches LinkedIn and the click is logged
     assert.equal(response.status, 302);
     assert.equal(response.headers.get('Location'), 'https://www.linkedin.com/in/lekankoku/');
-    assert.deepEqual(loggedClicks, [['linkedin', 'emirates', 'cv', null, null, 0]]);
+    assert.deepEqual(loggedClicks, [['linkedin', 'emirates', 'cv', null, null, null, 0]]);
   });
 
   it('carries the campaign to the site when home is opened', async () => {
@@ -97,7 +98,7 @@ describe('click attribution', () => {
     const { loggedClicks } = await visit('/go/n26?s=site', { headers });
 
     // Then the click belongs to that campaign
-    assert.deepEqual(loggedClicks, [['n26', 'emirates', 'site', null, 'lekankoku.com', 0]]);
+    assert.deepEqual(loggedClicks, [['n26', 'emirates', 'site', null, null, 'lekankoku.com', 0]]);
   });
 
   it('ignores campaigns from other sites and invalid campaign names', async () => {
@@ -109,8 +110,19 @@ describe('click attribution', () => {
     const malformedVisit = await visit('/go/n26?c=%3Cscript%3E');
 
     // Then no campaign is logged
-    assert.deepEqual(foreignVisit.loggedClicks, [['n26', null, 'cv', null, 'example.com', 0]]);
-    assert.deepEqual(malformedVisit.loggedClicks, [['n26', null, 'cv', null, null, 0]]);
+    assert.deepEqual(foreignVisit.loggedClicks, [['n26', null, 'cv', null, null, 'example.com', 0]]);
+    assert.deepEqual(malformedVisit.loggedClicks, [['n26', null, 'cv', null, null, null, 0]]);
+  });
+
+  it('logs the country and network of the visitor', async () => {
+    // Given a visitor on a company network
+    const cf = { country: 'AE', asOrganization: 'Emirates Group' };
+
+    // When they open a link
+    const { loggedClicks } = await visit('/go/github', {}, undefined, cf);
+
+    // Then both are logged
+    assert.deepEqual(loggedClicks, [['github', null, 'cv', 'AE', 'Emirates Group', null, 0]]);
   });
 
   it('flags automated clicks', async () => {

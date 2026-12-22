@@ -1,5 +1,6 @@
 import type { Env } from './env.ts';
 import { LINK_TARGETS } from './links.ts';
+import { sendClickNotifications } from './notifications.ts';
 import { showStats } from './stats.ts';
 
 interface ExecutionContext {
@@ -39,6 +40,10 @@ export default {
       },
     });
   },
+
+  async scheduled(_controller: unknown, env: Env): Promise<void> {
+    await sendClickNotifications(env);
+  },
 };
 
 function parseUrl(value: string | null): URL | null {
@@ -60,11 +65,19 @@ async function logClick(
   referrerUrl: URL | null
 ): Promise<void> {
   const source = new URL(request.url).searchParams.get('s') === 'site' ? 'site' : 'cv';
-  const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? null;
+  const { cf } = request as Request & { cf?: { country?: string; asOrganization?: string } };
   await env.DB.prepare(
-    'INSERT INTO clicks (link, campaign, source, country, referrer_host, is_bot) VALUES (?, ?, ?, ?, ?, ?)'
+    'INSERT INTO clicks (link, campaign, source, country, network, referrer_host, is_bot) VALUES (?, ?, ?, ?, ?, ?, ?)'
   )
-    .bind(linkSlug, campaign, source, country, referrerUrl?.host ?? null, isBot(request) ? 1 : 0)
+    .bind(
+      linkSlug,
+      campaign,
+      source,
+      cf?.country ?? null,
+      cf?.asOrganization ?? null,
+      referrerUrl?.host ?? null,
+      isBot(request) ? 1 : 0
+    )
     .run();
 }
 
